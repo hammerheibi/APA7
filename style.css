@@ -1,0 +1,174 @@
+/* בסיס */
+:root{
+  --bg:#0e0f14;
+  --card:#161821;
+  --muted:#a2a7b5;
+  --text:#e8ebf2;
+  --primary:#5b8cff;
+  --primary-600:#4579ff;
+  --secondary:#22c55e;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --correct:#16a34a;
+  --wrong:#dc2626;
+  --shadow:0 10px 25px rgba(0,0,0,.35);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Heebo",system-ui,Segoe UI,Arial,Helvetica,sans-serif;
+  background: radial-gradient(1000px 500px at 100% 0%, #0f1420, #0b0d12 60%), var(--bg);
+  color:var(--text);
+  line-height:1.5;
+}
+
+/* מבנה אפליקציה */
+#app{max-width:900px;margin:32px auto;padding:0 16px}
+.app-header,.app-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.app-header h1{margin:0;font-weight:800;letter-spacing:.5px}
+.app-footer{margin-top:28px;color:var(--muted);font-size:.95rem}
+
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow);
+  backdrop-filter: blur(2px);
+}
+
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+
+.row{display:flex;align-items:center;gap:12px;margin:10px 0}
+.label{min-width:120px;color:var(--muted)}
+.select,.input{
+  background:#0b0d12;border:1px solid rgba(255,255,255,.12);
+  color:var(--text);border-radius:12px;padding:10px 12px;font-size:1rem
+}
+.select:focus,.input:focus{outline:2px solid var(--primary);border-color:transparent}
+
+.howto-list{margin:0 0 8px 0;padding-inline-start:20px}
+.howto-list li{margin:6px 0}
+
+.legend.correct{color:var(--correct);font-weight:700}
+.legend.wrong{color:var(--wrong);font-weight:700}
+
+/* כפתורים */
+.btn{
+  appearance:none;border:none;cursor:pointer;border-radius:14px;
+  padding:10px 16px;font-weight:700;transition:.15s transform ease, .15s filter ease, background-color .2s ease;
+}
+.btn:disabled{opacity:.6;cursor:not-allowed;filter:saturate(.2)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:linear-gradient(180deg,var(--primary),var(--primary-600));color:white}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--text)}
+.btn-secondary{background:linear-gradient(180deg,#34d399,#10b981);color:#03250f}
+.btn-subtle{background:transparent;color:var(--muted)}
+.btn-danger{background:linear-gradient(180deg,#f87171,#ef4444);color:white}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+/* HUD */
+.hud{display:grid;grid-template-columns:1fr 1fr 2fr;gap:16px;margin-bottom:18px}
+.hud-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.hud-label{font-size:.85rem;color:var(--muted)}
+.hud-value{font-weight:800;font-size:1.4rem}
+
+/* טיימר */
+.timer .progress{width:100%;height:8px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden}
+.progress-bar{height:100%;width:100%;background:linear-gradient(90deg,var(--warning),var(--danger));transform-origin:right center;transform:scaleX(1);transition:transform .2s linear}
+
+/* שאלה ואפשרויות */
+.question{font-size:1.35rem;font-weight:700;margin:12px 0 6px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.option{color:var(--text);
+  background:#0b0d12;border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  padding:14px; text-align:center; font-weight:700; cursor:pointer; transition: .15s;
+}
+.option:hover{border-color:rgba(255,255,255,.3);transform:translateY(-1px)}
+.option[aria-selected="true"]{outline:2px solid var(--primary)}
+.option.correct{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.6)}
+.option.wrong{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.6)}
+.option.disabled{opacity:.7;cursor:default}
+
+.assist{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+
+.hint,.explanation{
+  margin-top:12px;padding:12px;border-radius:12px;border:1px dashed rgba(255,255,255,.2);
+  background:rgba(255,255,255,.03);color:var(--muted)
+}
+.hint::before{content:"💡 רמז: ";font-weight:700;color:#d1fae5}
+.explanation::before{content:"ℹ️ הסבר: ";font-weight:700;color:#bfdbfe}
+
+/* מסך סיום ושיאים */
+.final-score{font-size:1.4rem;font-weight:800}
+.save-form{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+
+.highscores{margin-top:10px}
+.highscores table{width:100%;border-collapse:collapse}
+.highscores th,.highscores td{border-bottom:1px solid rgba(255,255,255,.08);padding:8px;text-align:right}
+.highscores th{color:var(--text);font-weight:600}
+
+.dialog{border:none;border-radius:16px;padding:0;background:transparent}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.dialog form{background:var(--card);border:1px solid rgba(255,255,255,.12);padding:16px 16px 10px;border-radius:16px;min-width:min(92vw,560px);box-shadow:var(--shadow)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+
+/* רספונסיביות */
+@media (max-width:700px){
+  .options{grid-template-columns:1fr}
+  .hud{grid-template-columns:1fr 1fr}
+}
+
+
+/* רקע תמונה מטושטשת (ניתן להחליף את bg.jpg בקובץ משלכם) */
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background: url('bg.png') center/cover no-repeat;
+  filter: blur(7px) brightness(.6);
+  transform: scale(1.05);
+  z-index:-1;
+}
+#app{position:relative; z-index:0}
+
+
+/* אנימציות עדינות */
+@keyframes cardIn{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)}}
+.card{animation:cardIn .35s ease}
+.option{transition:transform .15s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease}
+.option:hover{transform:translateY(-2px); box-shadow:0 8px 16px rgba(0,0,0,.25)}
+.option.correct{animation:pop .18s ease}
+.option.wrong{animation:shake .25s ease}
+@keyframes pop{from{transform:scale(.98)} to{transform:scale(1)}}
+@keyframes shake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-4px)}40%,60%{transform:translateX(4px)}}
+.btn-primary{transition:transform .15s ease, filter .2s ease}
+.btn-primary:hover{transform:translateY(-1px)}
+
+
+/* כהות מוגברת לכרטיס המרכזי */
+.card{background:rgba(22,24,33,.92)}
+
+/* כותרת בדיאלוג טבלת השיאים */
+.dialog h3{color:var(--text);margin-top:0}
+
+/* שכבת מעבר למסכים */
+#screen-fader{
+  position:fixed; inset:0; pointer-events:none;
+  background:rgba(0,0,0,0);
+  transition: background .22s ease;
+  z-index: 1000;
+}
+#screen-fader.show{ background:rgba(0,0,0,.35) }
+
+/* אייקונים נחמדים לכפתורים (ללא שינוי HTML) */
+#hint-btn::before{content:"💡"; margin-left:.35em}
+#reveal-btn::before{content:"🔍"; margin-left:.35em}
+#next-btn::before{content:"➡️"; margin-left:.35em}
+#exit-btn::before{content:"🛑"; margin-left:.35em}
+#start-btn::before{content:"🚀"; margin-left:.35em}

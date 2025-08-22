@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>תרגול כללי APA7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="app-header">
+      <h1>תרגול כללי APA7</h1>
+      <button id="open-highscores" class="btn btn-subtle" aria-haspopup="dialog" aria-controls="highscores-dialog">טבלת שיאים</button>
+    </header>
+
+    <!-- Start Screen -->
+    <section id="start-screen" class="card">
+      <h2>מוכנים להתחיל?</h2>
+      <p class="muted">בחרו <strong>5 או 10 שאלות</strong> מתוך המאגר וצאו לדרך🥇</p>
+      <div class="row">
+        <label class="label" for="time-select">משך לשאלה</label>
+        <select id="time-select" class="select">
+          <option value="30">30 שניות</option>
+          <option value="45">45 שניות</option>
+          <option value="60">60 שניות</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="label" for="count-select">מס' שאלות</label>
+        <select id="count-select" class="select">
+          <option value="10">10</option>
+          <option value="5" selected>5</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button id="start-btn" class="btn btn-primary">התחל משחק</button>
+        <button id="howto-btn" class="btn btn-outline">הוראות</button>
+      </div>
+    </section>
+
+    <!-- How To -->
+    <section id="howto" class="card hidden" aria-live="polite">
+      <h2>איך משחקים?</h2>
+      <ul class="howto-list">
+        <li>לכל שאלה יש זמן מוגבל. הזמן ניתן לשינוי במסך הפתיחה.</li>
+        <li>לחיצה על תשובה תסמן <span class="legend correct">נכון</span> או <span class="legend wrong">שגוי</span> ותציג הסבר.</li>
+        <li>אפשר ללחוץ על <strong>רמז</strong> (מעניש בניקוד).</li>
+        <li>בסיומו — מזינים כינוי ונכנסים ל<strong>טבלת השיאים</strong>.</li>
+      </ul>
+      <button id="back-to-start" class="btn btn-subtle">חזרה</button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quiz-screen" class="card hidden" aria-live="polite">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">שאלה</span>
+          <span id="q-counter" class="hud-value">1/10</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">ניקוד</span>
+          <span id="score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item timer">
+          <span class="hud-label">זמן</span>
+          <span id="time" class="hud-value">30</span>
+          <div class="progress">
+            <div id="time-bar" class="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="question" class="question" role="heading" aria-level="3">טוען שאלה…</div>
+      <div id="options" class="options" role="listbox" aria-label="אפשרויות תשובה"></div>
+
+      <div class="assist">
+        <button id="exit-btn" class="btn btn-subtle" title="יציאה מהמשחק">יציאה</button>
+        <button id="hint-btn" class="btn btn-secondary" aria-expanded="false">רמז (−5 נק')</button>
+        <button id="next-btn" class="btn btn-primary" disabled>לשאלה הבאה</button>
+      </div>
+
+      <div id="hint" class="hint hidden" aria-live="polite"></div>
+      <div id="explanation" class="explanation hidden" aria-live="polite"></div>
+    </section>
+
+    <!-- End Screen -->
+    <section id="end-screen" class="card hidden" aria-live="polite">
+      <h2>סיימנו! 🏁</h2>
+      <p id="final-score" class="final-score"></p>
+
+      <form id="save-score-form" class="save-form">
+        <label for="player-name" class="label">כינוי לשיא</label>
+        <input id="player-name" class="input" maxlength="20" placeholder="הקלד/י כינוי…" required />
+        <button id="save-score" class="btn btn-primary" type="submit">שמור/י לטבלת השיאים</button>
+      </form>
+
+      <div id="highscores" class="highscores"></div>
+
+      <div class="actions">
+        <button id="restart-btn" class="btn btn-outline">שחק/י שוב</button>
+        <button id="to-start-btn" class="btn btn-subtle">חזרה למסך פתיחה</button>
+      </div>
+    </section>
+
+    <!-- Highscores Dialog -->
+    <dialog id="highscores-dialog" class="dialog">
+      <form method="dialog">
+        <h3>טבלת שיאים</h3>
+        <div id="dialog-highscores" class="highscores"></div>
+        <menu class="dialog-actions">
+          <button value="cancel" class="btn btn-subtle">סגור</button>
+          <button id="clear-highscores" class="btn btn-danger" value="cancel" type="button">נקה טבלה</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <footer class="app-footer">
+      <p>© <span id="year"></span> פותח ע"י עאמר הייבי עבור קורס "קריאה וכתיבה אקדמית"</p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
